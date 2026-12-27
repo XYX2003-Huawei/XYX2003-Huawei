@@ -2,7 +2,8 @@
   <img src="yhy.jpg" width="240" alt="许艺馨">
   <br><br>
   <b>许艺馨</b><br>
-  <b>2003 — 2026</b>
+  <b>2003 — 2026</b><br>
+  <a href="https://xyx2003-huawei.github.io/">https://xyx2003-huawei.github.io/</a>
 </div>
 
 > 一个 22 岁年轻生命的消逝，不该以"个别现象"被轻轻放下。
