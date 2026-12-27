@@ -3,14 +3,445 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="refresh" content="0; url=诉求.html">
 <title>许艺馨 · 2003-2026</title>
 <style>
-  body{background:#17181c;color:#e8e4dc;font-family:"Songti SC","Noto Serif SC","SimSun",serif;text-align:center;padding-top:42vh}
-  a{color:#8a857c;text-decoration:none;letter-spacing:.3em;font-size:14px}
+  :root{
+    --bg:#17181c;
+    --ink:#e8e4dc;
+    --dim:#8a857c;
+    --faint:#414349;
+    --line:#2c2e33;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background-color:var(--bg);
+    background-image:
+      linear-gradient(rgba(23,24,28,.76), rgba(23,24,28,.88)),
+      radial-gradient(1100px 500px at 50% -80px, rgba(232,228,220,.04), transparent 70%),
+      url('background.jpg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#3c3f47;color:#f2efe8}
+  ::-webkit-scrollbar{width:9px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:#2c2e33;border-radius:5px}
+  body::before{
+    content:"";
+    position:fixed;
+    inset:14px;
+    border:1px solid rgba(232,228,220,.06);
+    pointer-events:none;
+    z-index:60;
+  }
+  /* ---------- 首页 ---------- */
+  .hero{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:48px 24px;
+  }
+  .photo{
+    width:min(360px,80vw);
+    border:1px solid var(--line);
+    padding:10px;
+    background:#1d1f24;
+    box-shadow:0 14px 52px rgba(0,0,0,.45);
+    outline:1px solid rgba(232,228,220,.05);
+    outline-offset:6px;
+  }
+  .photo img{
+    width:100%;
+    height:auto;
+    display:block;
+    filter:saturate(.92);
+  }
+  .name{
+    margin-top:30px;
+    font-size:17px;
+    letter-spacing:.9em;
+    text-indent:.9em;
+    color:var(--dim);
+  }
+  .years{
+    margin-top:18px;
+    font-size:clamp(30px,7vw,58px);
+    letter-spacing:.14em;
+    font-weight:400;
+    text-shadow:0 0 44px rgba(232,228,220,.07);
+  }
+  .hero-line{
+    margin-top:26px;
+    width:44px;
+    border-top:1px solid var(--faint);
+    position:relative;
+  }
+  .hero-line::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:-3px;
+    width:5px;
+    height:5px;
+    background:var(--faint);
+    transform:translateX(-50%) rotate(45deg);
+  }
+  /* ---------- 正文 ---------- */
+  section{
+    max-width:660px;
+    margin:0 auto;
+    padding:56px 28px 0;
+  }
+  section:last-of-type{padding-bottom:28px}
+  h2{
+    font-size:15px;
+    font-weight:400;
+    letter-spacing:.8em;
+    text-indent:.8em;
+    color:#9a948a;
+    text-align:center;
+    margin-bottom:36px;
+  }
+  h2::before, h2::after{
+    content:"";
+    display:inline-block;
+    width:28px;
+    border-top:1px solid var(--faint);
+    vertical-align:middle;
+    margin:0 14px 4px;
+  }
+  p{margin-bottom:12px;font-size:17px;color:#cfc9be}
+  .quote{
+    text-align:center;
+    font-size:21px;
+    line-height:1.85;
+    margin:36px 0;
+    color:var(--ink);
+  }
+  .quote small{
+    display:block;
+    margin-top:18px;
+    font-size:13px;
+    color:var(--dim);
+    letter-spacing:.3em;
+  }
+  .timeline{list-style:none}
+  .timeline li{
+    margin-bottom:22px;
+    padding-left:26px;
+    border-left:1px solid var(--line);
+    font-size:16px;
+    color:#cfc9be;
+  }
+  .timeline b{
+    display:block;
+    color:var(--ink);
+    font-weight:400;
+    letter-spacing:.12em;
+    margin-bottom:4px;
+  }
+  .demands{list-style:none;counter-reset:d}
+  .demands li{
+    counter-increment:d;
+    margin-bottom:26px;
+    padding-left:64px;
+    position:relative;
+    font-size:17px;
+    color:#cfc9be;
+  }
+  .demands li::before{
+    content:counter(d,cjk-ideographic);
+    position:absolute;
+    left:0;top:2px;
+    color:var(--dim);
+    font-size:15px;
+  }
+  .revenge-img{
+    margin:24px auto 0;
+    text-align:center;
+  }
+  .revenge-img img{
+    max-width:min(320px,70vw);
+    height:auto;
+    border:1px solid var(--line);
+    padding:8px;
+    background:#1d1f24;
+    filter:saturate(.92);
+  }
+  .fig{
+    margin:30px auto 0;
+    text-align:center;
+  }
+  .fig img{
+    max-width:min(360px,80vw);
+    height:auto;
+    border:1px solid var(--line);
+    padding:8px;
+    background:#1d1f24;
+    filter:saturate(.92);
+  }
+  .fig figcaption{
+    margin-top:14px;
+    font-size:13px;
+    color:var(--dim);
+    letter-spacing:.3em;
+  }
+  .fig img, .revenge-img img{
+    box-shadow:0 14px 52px rgba(0,0,0,.45);
+  }
+  .contact-info{
+    margin:28px auto 0;
+    font-size:15px;
+    color:var(--dim);
+    text-align:center;
+    line-height:2.2;
+    letter-spacing:.05em;
+  }
+  .manifesto{
+    border:1px solid var(--line);
+    padding:32px 24px;
+    text-align:center;
+    background:rgba(232,228,220,.014);
+  }
+  .manifesto p{
+    font-size:19px;
+    line-height:1.8;
+    color:var(--ink);
+    margin-bottom:0;
+  }
+  .manifesto p+p{margin-top:16px}
+  .musk-lead{
+    text-align:center;
+    font-size:18px;
+    line-height:1.9;
+    color:var(--ink);
+    margin-bottom:26px;
+  }
+  .musk-bridge{
+    text-align:center;
+    font-size:17px;
+    line-height:1.95;
+    color:#cfc9be;
+    margin:26px 0 34px;
+  }
+  .demand-lead{
+    text-align:center;
+    font-size:20px;
+    line-height:1.85;
+    color:var(--ink);
+    margin-bottom:42px;
+    letter-spacing:.05em;
+  }
+  .bridge{
+    margin-top:46px;
+    text-align:center;
+    font-size:16px;
+    line-height:1.95;
+    color:var(--dim);
+  }
+  .bridge::before{
+    content:"";
+    display:block;
+    width:28px;
+    border-top:1px solid var(--faint);
+    margin:0 auto 26px;
+  }
+  .news-index{list-style:none}
+  .news-index li{
+    margin-bottom:20px;
+    padding-left:20px;
+    border-left:1px solid var(--line);
+    font-size:15px;
+    color:#cfc9be;
+    line-height:1.75;
+  }
+  .news-index .src{
+    display:block;
+    font-size:13px;
+    color:var(--dim);
+    letter-spacing:.12em;
+    margin-bottom:2px;
+  }
+  .news-index a{
+    color:#d9d3c7;
+    text-decoration:none;
+    border-bottom:1px dotted var(--faint);
+  }
+  .news-index a:hover{color:var(--ink);border-bottom-color:var(--dim)}
+  .news-index .dead{color:var(--faint)}
+  .index-lead{
+    text-align:center;
+    font-size:14px;
+    color:var(--dim);
+    margin-bottom:34px;
+    letter-spacing:.1em;
+  }
+  .closing{
+    text-align:center;
+    padding:80px 24px 44px;
+  }
+  .slogan{
+    margin-top:44px;
+    font-size:19px;
+    letter-spacing:.4em;
+    text-indent:.4em;
+    color:var(--ink);
+  }
+  .slogan::before{
+    content:"";
+    display:block;
+    width:28px;
+    border-top:1px solid var(--faint);
+    margin:0 auto 28px;
+  }
+  .closing .quote{margin:0 0 60px}
+  footer{
+    max-width:360px;
+    margin:20px auto 0;
+    border-top:1px solid var(--line);
+    text-align:center;
+    padding:30px 24px 56px;
+    color:var(--dim);
+    font-size:13px;
+    line-height:1.8;
+    letter-spacing:.15em;
+  }
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity 1.2s ease,transform 1.2s ease}
+  .reveal.in{opacity:1;transform:none}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<a href="诉求.html">正在前往 · 许艺馨 2003-2026 …</a>
+
+<!-- 首页 -->
+<div class="hero">
+  <div class="photo" id="photoBox">
+    <img src="yhy.jpg" alt="许艺馨">
+  </div>
+  <div class="name">许艺馨</div>
+  <h1 class="years">2003-2026</h1>
+  <div class="hero-line"></div>
+</div>
+
+<!-- 她 -->
+<section class="reveal">
+  <h2>她</h2>
+  <p>许艺馨，2003年生，毕业于香港中文大学（深圳）经管学院会计学专业，2026届应届毕业生。毕业前曾在 xTool Innovate Limited 担任经营分析实习生，并有德勤相关实习经历。</p>
+  <p>2026年9月，她通过校园招聘入职华为财经——集团财经质量与运营部，定级14A，尚在试用期。这是她人生中的第一份正式工作。</p>
+  <p>2026年12月21日，她从深圳员工宿舍24楼坠亡，年仅22岁。入职，恰好三个月。</p>
+</section>
+
+<!-- 带教 -->
+<section class="reveal">
+  <h2>带教</h2>
+  <p>华为面向应届生的招聘信息中写明：新员工有入职培训，有导师制。</p>
+  <p>许艺馨的试用期里，带教只给过两次实质辅导，两次都发生在设计Excel表格时。她请教一个代码问题，对方发来数百页文件，让她自己查找。提交工作后，常得到"你应该懂啊""新来的都会了，你还不会呀"一类的回复。</p>
+  <p>带教与旁人说笑，见她走近便变脸回避，在同事间刻意排挤她。同期入职的其他新人，所获带教支持明显更多。</p>
+  <p>我们不愿用"抗压能力差"来概括她的一生。一个年轻生命的消逝，不该以"个别现象"被轻轻放下。</p>
+</section>
+
+<!-- 备忘录 -->
+<section class="reveal">
+  <h2>备忘录</h2>
+  <div class="quote">
+    「抑郁其实已经有点不可逆了，<br>经常充满绝望地醒过来。」<br>
+    「社会从来没有正反馈，<br>日子真的没有盼头。」
+    <small>——她生前的备忘录</small>
+  </div>
+  <p>离世前，她曾为缓和关系给部门同事买咖啡，没有一个人接收。</p>
+  <p>12月19日，一次视频通话中她已情绪崩溃，反复表达绝望，说自己"没有学习能力""没有社交能力"，并提及HR曾暗示她"留不下来"。两天后，她坠亡。</p>
+</section>
+
+<!-- 回应 -->
+<section class="reveal">
+  <h2>回应</h2>
+  <p>针对"职场霸凌"的传言，华为法务部回应称相关信息"严重失实"，称该员工的不幸意外系"个人家庭及生活突发变故"所致，并已就网络谣言向公安机关报警。</p>
+  <p>截至本页发布，华为未披露事件更多细节，也未就带教流程、新人培养问题作出针对性回应。</p>
+</section>
+
+<!-- 诉求 -->
+<section class="reveal">
+  <h2>诉求</h2>
+  <p class="demand-lead">我们的诉求，只有一句：<br>对施压者，实行"同态复仇"。</p>
+  <ol class="demands">
+    <li>彻查本案带教流程与同期新人考核记录，出具书面说明——她收到的辅导，与同期新人收到的，到底差在哪里。</li>
+    <li>公开应届生导师制的落实情况——导师如何选拔、辅导频次如何考核——并解释本案为何缺失。</li>
+    <li>若坚持"严重失实"与"个人家庭及生活突发变故"之结论，请出示相应依据；结论，不能代替证据。</li>
+    <li>建立试用期新人的心理支持与求助渠道，并向公众说明——别让下一个新人，再一个人硬扛。</li>
+  </ol>
+  <p class="bridge">我们提出这些诉求，只为一件事：<br>对施压者，实行同态复仇——<br>让天平，重新回到中间。</p>
+</section>
+
+<!-- 同态复仇 -->
+<section class="reveal">
+  <h2>同态复仇</h2>
+  <p class="musk-lead">连马斯克也戳破了这层残酷：<br>好人薄命，坏人得势，<br>命运，常常不按善恶发牌。</p>
+  <p class="musk-bridge">好人不该只靠好运活着。<br>面对不按善恶发牌的命运，三千多年前，人类就给出了答案：<br>不靠忍，不靠命，靠规矩——同态复仇。<br>它不是一句狠话，是一场运动：<br>让施压付出代价，让天平回到中间。</p>
+  <div class="manifesto">
+    <div class="fig" style="margin:2px auto 26px">
+      <img src="musk.png" alt="马斯克：好人薄命、坏人得势，命运常常不按善恶发牌">
+      <figcaption>——埃隆·马斯克</figcaption>
+    </div>
+    <p>「以牙还牙，以眼还眼。」<br>这一原则，记载于《汉谟拉比法典》与《圣经·旧约·出埃及记》。</p>
+    <p>三千多年前，人类就学会用同一架天平称量伤害与补偿——<br>施加了什么，就要以同样的分量归还。<br>当年法典把律法刻在石柱上，<br>今天，我们把诉求写在页面上。</p>
+    <p>职场施压，从来不是"磨炼"，<br>而是一架压垮人的机器。<br>我们的反击，不是泄愤，<br>是把它重新校准——让施压的人，学会分寸。</p>
+    <p>同态复仇，不是仇恨，是天平：<br>她承受了多少压力，<br>就请这个世界承受多少追问；<br>她得到了多少次忽视，<br>就请补回多少次正视。</p>
+    <p>她三个月里没有等到的辅导，<br>我们要求制度还给她；<br>她没有人接住的咖啡，<br>我们要求反抗本身就是行动。</p>
+    <p>以眼还眼，以心还心。<br>我们不要她带着恨离开——<br>要让她被记住的样子，<br>是她本来的样子。</p>
+  </div>
+  <p>那名华为财经带教身份，现已被我们公开：</p>
+  <p>这是我们"同态复仇"的对等行动：<br>看清压力，<br>看清它来自哪里。<br>我们不是要羞辱某一个人，<br>而是要让制度，以同样的分量回答。</p>
+  <div class="revenge-img">
+    <img src="yhy.png" alt="施压她的人">
+  </div>
+  <div class="contact-info">
+    居住地址：<br>
+    ① 广东省深圳市龙华新区梅龙路306号金地梅陇镇花园18栋B座3单元14A<br>
+    ② 深圳星海名城前海路五期第五公社2栋4D<br>
+    ③ 广东省深圳市宝安区民治街道龙华新区民安路金地梅陇镇三期18B三单元14A<br>
+    ④ 广东省深圳市龙岗区坂田街道雪岗路2018号天安云谷产业园1栋A座<br>
+    ⑤ 广东省深圳市龙岗区坂田街道华为坂田基地D区<br>
+    联系电话：13510193697
+  </div>
+  <p class="bridge">电话与地址，都已公开。<br>她没等到的那个回答——这一次，我们替她讨还。</p>
+</section>
+
+<!-- 结语 -->
+<div class="closing reveal">
+  <div class="quote">删除一篇报道很容易，<br>但删除不了发生过的事。</div>
+  <div class="slogan">反对职场施压，从我们做起！<br>对施压者，实行同态复仇！</div>
+</div>
+
+<!-- 报道索引 -->
+<section class="reveal" style="padding-top:48px">
+  <h2>报道索引</h2>
+  <p class="index-lead">以下为本页所依据的公开报道。删除一篇报道很容易，我们把它留在这里。</p>
+  <ul class="news-index">
+    <li><span class="src">新浪财经 · 头条号「光头郑重」 · 2026-12-25 10:25</span><a href="https://cj.sina.com.cn/articles/view/1261340881/4b2e88d100101o29s" target="_blank" rel="noopener">华为财经22岁女员工疑遭霸凌跳楼</a></li>
+    <li><span class="src">鞭牛士 · 腾讯新闻 · 2026-12-25 16:21</span>网传华为22岁女员工遭职场霸凌，跳楼坠亡<span class="dead">（原文已删）</span><a href="archive/tencent_article_20261225A0D8QS00.html"> 全文存档</a></li>
+    <li><span class="src">凤凰网 · 转载鞭牛士 · 2026-12-25</span><a href="https://news.ifeng.com/c/8z98M4pbHZL" target="_blank" rel="noopener">网传华为22岁女员工遭职场霸凌，跳楼坠亡</a></li>
+    <li><span class="src">深圳市公安局龙岗分局 · 凤凰网 · 2026-12-25 21:11</span><a href="https://news.ifeng.com/c/8z9PZyrgQ4y" target="_blank" rel="noopener">深圳警方通报：22岁女子许某某高坠死亡</a></li>
+    <li><span class="src">中华网 / 凤凰网 · 2026-12-25</span>跟进报道，随后被删除<a href="archive/china_com_404_evidence.html">（404 证据）</a></li>
+    <li><span class="src">网易号 · 2026-12-26</span><a href="https://www.163.com/dy/article/LF1EM3ST0521AAEC.html" target="_blank" rel="noopener">说说华为年轻女员工坠楼事件</a></li>
+  </ul>
+</section>
+
+<footer>
+  2026年12月26日 · 被此事件触动的人撰写
+</footer>
+
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
